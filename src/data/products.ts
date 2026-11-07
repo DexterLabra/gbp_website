@@ -34,10 +34,17 @@ export const exclusiveProducts: Product[] = [
         id: "man-dog-lover-statue",
         name: "Elegant Man Dog Lover Decor Statue",
         category: "figurines",
-        image: "/images/ManDogLoverStatue1.png",
+        image: "/images/ManDogLoverStatue1.png, /images/ManDogLoverStatue2.png",
+        
         size: "7.0cm L x 6.70cm W x 28.20cm H",
         price: "₱1,995",
         orderUrl: ORDER_URL,
+        variantSliderKey: "DogLover",
+        variants: [
+            { img: "/images/THINKING3.png", color: "White", desc: "Thinking Human Sculpture - A" },
+            { img: "/images/THINKING2.png", color: "White", desc: "Thinking Human Sculpture - B" },
+            { img: "/images/THINKING1.png", color: "White", desc: "Thinking Human Sculpture - C" },
+        ],
     },
     {
         id: "male-doctor-statue",

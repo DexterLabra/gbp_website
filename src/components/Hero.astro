@@ -53,6 +53,8 @@ const navLinks = [
   }
 
   .hero {
+    --pointer-x: 50%;
+    --pointer-y: 50%;
     position: relative;
     display: flex;
     align-items: center;
@@ -61,8 +63,12 @@ const navLinks = [
     padding: clamp(40px, 7vw, 80px) 20px;
     overflow: hidden;
     text-align: center;
+    isolation: isolate;
     background:
-      linear-gradient(180deg, rgba(7, 12, 38, 0.88), rgba(15, 24, 94, 0.56)),
+      linear-gradient(180deg, rgba(4, 8, 28, 0.9) 0%, rgba(12, 18, 56, 0.8) 30%, rgba(7, 15, 44, 0.92) 100%),
+      radial-gradient(circle at 50% 18%, rgba(255, 212, 128, 0.2), transparent 28%),
+      radial-gradient(circle at 12% 84%, rgba(255, 223, 142, 0.12), transparent 18%),
+      linear-gradient(135deg, rgba(174, 136, 72, 0.18), rgba(7, 10, 29, 0.08) 22%, rgba(9, 16, 43, 0.12) 72%, rgba(180, 140, 76, 0.16)),
       url('/images/GBP_HERO_BG.png') center / cover no-repeat;
   }
 
@@ -71,15 +77,29 @@ const navLinks = [
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(circle at 15% 20%, rgba(255, 221, 136, 0.14), transparent 22%),
-      radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1), transparent 20%);
+      radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255, 224, 153, 0.24), transparent 16%),
+      linear-gradient(90deg, rgba(255, 220, 145, 0.08), transparent 18%, transparent 82%, rgba(255, 220, 145, 0.08)),
+      radial-gradient(circle at 20% 24%, rgba(255, 216, 140, 0.2), transparent 22%),
+      radial-gradient(circle at 84% 76%, rgba(255, 255, 255, 0.08), transparent 20%);
+    pointer-events: none;
+    animation: heroBackgroundDrift 12s ease-in-out infinite alternate;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 14px 12px 18px;
+    border: 1px solid rgba(241, 201, 104, 0.22);
+    border-radius: 30px;
+    box-shadow: inset 0 0 40px rgba(255, 220, 148, 0.08), 0 0 0 1px rgba(255, 214, 112, 0.08), 0 0 28px rgba(214, 167, 77, 0.12);
     pointer-events: none;
   }
 
   .hero-content {
     position: relative;
     z-index: 1;
-    width: min(100%, 900px);
+    width: min(100%, 940px);
+    min-width: 0;
     animation: heroReveal 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
@@ -111,14 +131,16 @@ const navLinks = [
   }
 
   .bio {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
     position: relative;
     isolation: isolate;
     overflow: hidden;
     max-width: 760px;
     margin: 0 auto;
     padding: clamp(20px, 3.2vw, 32px);
-    border: 2px solid #e8c77d;
-    border-radius: 26px;
+    border: 2px solid rgba(232, 199, 125, 0.96);
+    border-radius: 28px;
     color: #fff3d6;
     font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
     font-size: clamp(1.05rem, 2.1vw, 1.55rem);
@@ -126,16 +148,19 @@ const navLinks = [
     line-height: 1.7;
     letter-spacing: 0.015em;
     text-shadow: 0 2px 5px rgba(22, 10, 44, 0.25);
-    background: linear-gradient(135deg, rgba(15, 23, 75, 0.82), rgba(12, 19, 51, 0.72));
+    background: linear-gradient(135deg, rgba(15, 23, 75, 0.88), rgba(12, 19, 51, 0.74) 58%, rgba(17, 28, 66, 0.8));
     box-shadow:
       0 18px 48px rgba(4, 10, 34, 0.34),
-      inset 0 1px 0 rgba(255, 244, 211, 0.24),
+      inset 0 1px 0 rgba(255, 244, 211, 0.3),
+      inset 0 0 24px rgba(255, 213, 122, 0.09),
       0 0 0 5px rgba(232, 199, 125, 0.12),
-      0 0 16px rgba(255, 221, 136, 0.28),
-      0 0 34px rgba(212, 166, 79, 0.2);
+      0 0 18px rgba(255, 221, 136, 0.24),
+      0 0 36px rgba(212, 166, 79, 0.18);
     backdrop-filter: blur(14px);
     transition: transform 350ms var(--motion-ease), border-color 350ms ease, box-shadow 350ms ease;
-    animation: bioGoldGlow 5s ease-in-out infinite;
+    transform-style: preserve-3d;
+    transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    animation: bioGoldGlow 5s ease-in-out infinite, bioFloat 7s ease-in-out infinite;
   }
 
   .bio::before {
@@ -146,11 +171,12 @@ const navLinks = [
     border-radius: inherit;
     background: conic-gradient(
       from var(--bio-frame-angle),
-      rgba(190, 139, 55, 0.38),
-      rgba(255, 244, 211, 0.98),
-      rgba(212, 166, 79, 0.48),
-      rgba(255, 221, 136, 0.96),
-      rgba(190, 139, 55, 0.38)
+      rgba(190, 139, 55, 0.32),
+      rgba(255, 244, 211, 1),
+      rgba(212, 166, 79, 0.75),
+      rgba(255, 221, 136, 1),
+      rgba(233, 198, 120, 0.76),
+      rgba(190, 139, 55, 0.32)
     );
     content: "";
     pointer-events: none;
@@ -158,7 +184,7 @@ const navLinks = [
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
-    filter: drop-shadow(0 0 8px rgba(255, 231, 184, 0.72));
+    filter: drop-shadow(0 0 10px rgba(255, 231, 184, 0.84));
     animation: bioFrameShimmer 5s linear infinite;
     transition: filter 350ms ease;
   }
@@ -166,28 +192,31 @@ const navLinks = [
   .bio::after {
     position: absolute;
     z-index: 0;
-    top: -55%;
-    bottom: -55%;
-    left: -75%;
-    width: 35%;
+    top: -58%;
+    bottom: -58%;
+    left: -80%;
+    width: 38%;
     background: linear-gradient(
       100deg,
       transparent,
-      rgba(255, 244, 211, 0.04) 28%,
-      rgba(255, 244, 211, 0.22) 50%,
-      rgba(255, 221, 136, 0.08) 68%,
+      rgba(255, 255, 255, 0.05) 18%,
+      rgba(255, 248, 220, 0.24) 42%,
+      rgba(255, 221, 136, 0.11) 54%,
       transparent
     );
     content: "";
     pointer-events: none;
     transform: skewX(-18deg);
     animation: bioSurfaceShine 5s ease-in-out 1s infinite;
+    opacity: 0.92;
   }
 
   .bio span {
     position: relative;
     z-index: 1;
+    display: inline-block;
     color: #fff3d6;
+    transform: translateZ(26px);
   }
 
   .hero-nav {
@@ -321,22 +350,32 @@ const navLinks = [
     to { opacity: 1; transform: translateY(0); }
   }
 
+  @keyframes heroBackgroundDrift {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+    100% { transform: translate3d(0, -12px, 0) scale(1.04); opacity: 1; }
+  }
+
   @keyframes bioFrameShimmer {
     to { --bio-frame-angle: 360deg; }
   }
 
   @keyframes bioSurfaceShine {
-    0%, 45% { left: -75%; }
+    0%, 45% { left: -80%; }
     75%, 100% { left: 145%; }
   }
 
   @keyframes bioGoldGlow {
     0%, 100% {
-      box-shadow: 0 18px 48px rgba(4, 10, 34, 0.34), inset 0 1px 0 rgba(255, 244, 211, 0.24), 0 0 0 5px rgba(232, 199, 125, 0.12), 0 0 16px rgba(255, 221, 136, 0.25), 0 0 30px rgba(212, 166, 79, 0.18);
+      box-shadow: 0 18px 48px rgba(4, 10, 34, 0.34), inset 0 1px 0 rgba(255, 244, 211, 0.24), inset 0 0 24px rgba(255, 213, 122, 0.06), 0 0 0 5px rgba(232, 199, 125, 0.12), 0 0 16px rgba(255, 221, 136, 0.25), 0 0 30px rgba(212, 166, 79, 0.18);
     }
     50% {
-      box-shadow: 0 20px 52px rgba(4, 10, 34, 0.38), inset 0 1px 0 rgba(255, 244, 211, 0.3), 0 0 0 5px rgba(232, 199, 125, 0.2), 0 0 22px rgba(255, 221, 136, 0.44), 0 0 42px rgba(212, 166, 79, 0.3);
+      box-shadow: 0 20px 52px rgba(4, 10, 34, 0.38), inset 0 1px 0 rgba(255, 244, 211, 0.3), inset 0 0 26px rgba(255, 213, 122, 0.12), 0 0 0 5px rgba(232, 199, 125, 0.18), 0 0 22px rgba(255, 221, 136, 0.44), 0 0 42px rgba(212, 166, 79, 0.3);
     }
+  }
+
+  @keyframes bioFloat {
+    0%, 100% { transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0); }
+    50% { transform: perspective(1200px) rotateX(calc(var(--tilt-x) + 0.8deg)) rotateY(calc(var(--tilt-y) - 0.8deg)) translateY(-4px); }
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -346,7 +385,7 @@ const navLinks = [
     }
 
     .bio:hover {
-      transform: translateY(-4px);
+      transform: perspective(1200px) rotateX(1deg) rotateY(-1deg) translateY(-4px);
       border-color: #fff0c4;
       box-shadow:
         0 26px 62px rgba(4, 10, 34, 0.4),
@@ -356,7 +395,7 @@ const navLinks = [
     }
 
     .bio:hover::before {
-      filter: drop-shadow(0 0 8px rgba(255, 231, 184, 0.72));
+      filter: drop-shadow(0 0 10px rgba(255, 231, 184, 0.92));
       animation-duration: 4s;
     }
 
@@ -389,11 +428,19 @@ const navLinks = [
     .hero {
       min-height: max(620px, calc(100vh - 62px));
       min-height: max(620px, calc(100svh - 62px));
-      padding: 38px 18px;
+      padding: clamp(30px, 6vh, 52px) 18px;
+      background-position: center;
+      background-attachment: scroll;
+    }
+
+    .hero::after {
+      inset: 10px 8px 12px;
+      border-radius: 24px;
     }
 
     .hero h2 {
-      font-size: clamp(1.85rem, 6vw, 2.8rem);
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      text-wrap: balance;
     }
 
     .hero-logo {
@@ -401,8 +448,12 @@ const navLinks = [
     }
 
     .bio {
+      width: 100%;
+      padding: clamp(18px, 3.5vw, 26px);
       font-size: clamp(0.95rem, 2.4vw, 1.1rem);
       border-radius: 22px;
+      backdrop-filter: blur(8px);
+      animation-duration: 6s, 9s;
     }
 
     .hero-nav {
@@ -414,13 +465,19 @@ const navLinks = [
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
+
+    .hero-nav-link {
+      min-height: 54px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+    }
   }
 
   @media (max-width: 500px) {
     .hero {
       min-height: max(620px, calc(100vh - 58px));
       min-height: max(620px, calc(100svh - 58px));
-      padding: 32px 16px;
+      padding: 28px 16px;
     }
 
     .hero-brand {
@@ -438,6 +495,8 @@ const navLinks = [
     .bio {
       padding: 18px;
       font-size: 0.95rem;
+      line-height: 1.6;
+      transform: none;
     }
 
     .hero-nav-link {
@@ -455,10 +514,34 @@ const navLinks = [
     .hero-nav-number {
       font-size: 0.72rem;
     }
+
+    .bio span {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .hero {
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+
+    .hero-nav ul {
+      gap: 6px;
+      padding: 8px;
+    }
+
+    .hero-nav-link {
+      min-height: 50px;
+      gap: 6px;
+      padding: 8px;
+      font-size: 0.72rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-content,
+    .hero::before,
     .hero-nav-link,
     .hero-nav-link::before,
     .hero-nav-link::after,
@@ -467,6 +550,11 @@ const navLinks = [
     .bio::after {
       animation: none;
       transition: none;
+    }
+
+    .bio,
+    .bio span {
+      transform: none;
     }
   }
 </style>
