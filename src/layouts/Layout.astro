@@ -134,43 +134,18 @@ const { title } = Astro.props;
     content-visibility: auto;
   }
 
-  .hero-content,
-  .featured-section,
-  #collections,
-  .likha-grid,
-  .products,
-  .shipping-grid,
-  .testimonials-section,
-  .exclusive-section,
-  .inquiry-form,
-  .contact-shell,
-  footer {
-    perspective: 1200px;
-  }
-
   body.has-depth-reveal .depth-reveal {
     opacity: 0;
-    translate: 0 34px -56px;
-    rotate: x 8deg;
-    scale: 0.97;
-    filter: blur(4px) brightness(0.96) drop-shadow(0 0 18px rgba(212, 166, 79, 0.2));
+    translate: 0 24px;
     transition:
-      opacity 780ms var(--motion-ease),
-      translate 880ms var(--motion-ease),
-      rotate 880ms var(--motion-ease),
-      scale 880ms var(--motion-ease),
-      filter 780ms var(--motion-ease);
-    transition-delay: calc(var(--reveal-order, 0) * 70ms);
-    backface-visibility: hidden;
-    transform-style: preserve-3d;
+      opacity 480ms ease,
+      translate 480ms var(--motion-ease);
+    transition-delay: calc(var(--reveal-order, 0) * 45ms);
   }
 
   body.has-depth-reveal .depth-reveal.is-depth-visible {
     opacity: 1;
-    translate: 0 0 0;
-    rotate: x 0deg;
-    scale: 1;
-    filter: none;
+    translate: 0 0;
   }
 
   body.has-depth-reveal .shipping-card,
@@ -180,19 +155,9 @@ const { title } = Astro.props;
 
   @media (max-width: 768px) {
     body.has-depth-reveal .depth-reveal {
-      translate: 0 26px -24px;
-      rotate: x 4deg;
-      scale: 0.985;
-      filter: blur(2px) brightness(0.98) drop-shadow(0 0 12px rgba(212, 166, 79, 0.16));
-      transition-duration: 620ms, 700ms, 700ms, 700ms, 620ms;
-      transition-delay: calc(var(--reveal-order, 0) * 45ms);
-    }
-
-    body.has-depth-reveal .depth-reveal.is-depth-visible {
-      translate: 0 0 0;
-      rotate: x 0deg;
-      scale: 1;
-      filter: none;
+      translate: 0 16px;
+      transition-duration: 420ms;
+      transition-delay: calc(var(--reveal-order, 0) * 30ms);
     }
   }
 
@@ -214,9 +179,6 @@ const { title } = Astro.props;
     body.has-depth-reveal .depth-reveal.is-depth-visible {
       opacity: 1;
       translate: none;
-      rotate: none;
-      scale: 1;
-      filter: none;
     }
   }
 </style>

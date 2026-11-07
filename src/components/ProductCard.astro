@@ -23,6 +23,8 @@ const hasVariants = product.variants && product.variants.length > 0;
         class="slider-image"
         src={product.variants![0].img}
         alt={product.name}
+        width="600"
+        height="600"
       />
       <button class="variant-nav prev" aria-label="Previous variant">❮</button>
       <button class="variant-nav next" aria-label="Next variant">❯</button>
@@ -38,6 +40,8 @@ const hasVariants = product.variants && product.variants.length > 0;
       decoding="async"
       src={product.image}
       alt={product.name}
+      width="600"
+      height="600"
     />
   )}
   <div class="overlay">
@@ -58,8 +62,11 @@ const hasVariants = product.variants && product.variants.length > 0;
     background: var(--surface);
     padding: 8px;
     border-radius: 18px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 10px 25px var(--shadow-color), 0 2px 8px rgba(212, 166, 79, 0.1);
+    border: 1px solid rgba(212, 166, 79, 0.38);
+    box-shadow:
+      0 10px 25px var(--shadow-color),
+      0 2px 8px rgba(212, 166, 79, 0.1),
+      inset 0 0 0 1px rgba(255, 244, 211, 0.08);
     transition: transform 0.5s ease, box-shadow 0.5s ease, background-color 0.4s ease, border-color 0.4s ease;
     display: flex;
     flex-direction: column;
@@ -68,7 +75,11 @@ const hasVariants = product.variants && product.variants.length > 0;
 
   .product:focus-within {
     transform: translateY(-4px);
-    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16), 0 0 22px rgba(212, 166, 79, 0.22);
+    border-color: rgba(232, 199, 125, 0.72);
+    box-shadow:
+      0 18px 36px rgba(0, 0, 0, 0.16),
+      0 0 22px rgba(212, 166, 79, 0.22),
+      inset 0 0 0 1px rgba(255, 244, 211, 0.16);
   }
 
   .product:global(.hide) {
@@ -181,7 +192,11 @@ const hasVariants = product.variants && product.variants.length > 0;
   @media (hover: hover) and (pointer: fine) {
     .product:hover {
       transform: translateY(-7px) scale(1.012);
-      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.2), 0 0 28px rgba(212, 166, 79, 0.28);
+      border-color: rgba(244, 213, 147, 0.78);
+      box-shadow:
+        0 24px 44px rgba(0, 0, 0, 0.2),
+        0 0 28px rgba(212, 166, 79, 0.28),
+        inset 0 0 0 1px rgba(255, 244, 211, 0.2);
     }
 
     .product:hover img {
@@ -217,7 +232,6 @@ const hasVariants = product.variants && product.variants.length > 0;
     border: none;
     border-radius: 50%;
     background: rgba(17, 29, 122, 0.85);
-    backdrop-filter: blur(8px);
     color: #fff;
     cursor: pointer;
     font-size: 14px;

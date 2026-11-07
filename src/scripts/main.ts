@@ -79,7 +79,9 @@ function initScrollReveal() {
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
-                entry.target.classList.toggle('is-depth-visible', entry.isIntersecting);
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-depth-visible');
+                observer.unobserve(entry.target);
             });
         },
         {
@@ -89,6 +91,7 @@ function initScrollReveal() {
     );
 
     items.forEach((item) => observer.observe(item));
+    initiallyVisible.forEach((item) => observer.unobserve(item));
 }
 
 function initSmoothAnchors() {
@@ -121,42 +124,28 @@ function initSmoothAnchors() {
     });
 }
 
-function initHeroInteractiveGlow() {
-    const hero = document.querySelector<HTMLElement>('.hero');
-    if (!hero) return;
+function initHeroBioTilt() {
+    const bio = document.querySelector<HTMLElement>('.hero .bio');
+    if (!bio) return;
+    if (
+        !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return;
 
-    const textCard = hero.querySelector<HTMLElement>('.bio');
-    if (!textCard) return;
-    const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!canTilt) return;
-
-    const updatePointer = (event: PointerEvent) => {
+    bio.addEventListener('pointermove', (event) => {
         if (event.pointerType !== 'mouse') return;
 
-        const rect = hero.getBoundingClientRect();
-        const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
-        const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+        const bounds = bio.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        bio.style.setProperty('--tilt-y', `${(x * 5).toFixed(2)}deg`);
+        bio.style.setProperty('--tilt-x', `${(-y * 5).toFixed(2)}deg`);
+    });
 
-        hero.style.setProperty('--pointer-x', `${x}%`);
-        hero.style.setProperty('--pointer-y', `${y}%`);
-
-        const rotateY = ((x / 100) - 0.5) * 6;
-        const rotateX = (0.5 - (y / 100)) * 6;
-        textCard.style.setProperty('--tilt-y', `${rotateY.toFixed(2)}deg`);
-        textCard.style.setProperty('--tilt-x', `${rotateX.toFixed(2)}deg`);
-    };
-
-    const resetPointer = () => {
-        hero.style.setProperty('--pointer-x', '50%');
-        hero.style.setProperty('--pointer-y', '50%');
-        textCard.style.setProperty('--tilt-y', '0deg');
-        textCard.style.setProperty('--tilt-x', '0deg');
-    };
-
-    hero.addEventListener('pointermove', updatePointer);
-    hero.addEventListener('pointerleave', resetPointer);
-    resetPointer();
+    bio.addEventListener('pointerleave', () => {
+        bio.style.setProperty('--tilt-x', '0deg');
+        bio.style.setProperty('--tilt-y', '0deg');
+    });
 }
 
 // Variant Sliders
@@ -221,7 +210,7 @@ function init() {
     initScrollReveal();
     initVariantSliders();
     initSmoothAnchors();
-    initHeroInteractiveGlow();
+    initHeroBioTilt();
 }
 
 let initialized = false;

@@ -14,6 +14,8 @@ import { featuredProducts } from '../data/featured';
         alt={featuredProducts[0].name}
         class="featured-image"
         data-fit={featuredProducts[0].fit ?? 'contain'}
+        loading="lazy"
+        decoding="async"
       />
       <span id="featured-image-name" class="featured-image-name">{featuredProducts[0].name}</span>
     </div>
@@ -49,6 +51,8 @@ import { featuredProducts } from '../data/featured';
                   alt={product.name}
                   class="carousel-thumb"
                   data-fit={product.fit ?? 'contain'}
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span class="carousel-item-name">{product.name}</span>
               </button>
@@ -197,7 +201,6 @@ import { featuredProducts } from '../data/featured';
     background: var(--glass-bg);
     border: 1px solid rgba(212, 166, 79, 0.18);
     box-shadow: 0 22px 50px var(--glass-shadow), 0 0 30px rgba(212, 166, 79, 0.14);
-    backdrop-filter: blur(18px);
     isolation: isolate;
     transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
   }

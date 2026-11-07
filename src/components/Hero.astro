@@ -28,6 +28,8 @@ const navLinks = [
     </div>
     <p class="bio">
       <span>We curate and provide functional and creative decor pieces that bring warmth, character, and elegance to every home.</span>
+      <span class="bio-spark bio-spark-left" aria-hidden="true"></span>
+      <span class="bio-spark bio-spark-right" aria-hidden="true"></span>
     </p>
 
     <nav id="hero-nav" aria-label="Primary navigation" class="hero-nav">
@@ -46,15 +48,7 @@ const navLinks = [
 </section>
 
 <style>
-  @property --bio-frame-angle {
-    syntax: '<angle>';
-    inherits: false;
-    initial-value: 0deg;
-  }
-
   .hero {
-    --pointer-x: 50%;
-    --pointer-y: 50%;
     position: relative;
     display: flex;
     align-items: center;
@@ -77,8 +71,8 @@ const navLinks = [
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255, 224, 153, 0.24), transparent 16%),
       linear-gradient(90deg, rgba(255, 220, 145, 0.08), transparent 18%, transparent 82%, rgba(255, 220, 145, 0.08)),
+      radial-gradient(circle at 50% 45%, rgba(255, 224, 153, 0.12), transparent 30%),
       radial-gradient(circle at 20% 24%, rgba(255, 216, 140, 0.2), transparent 22%),
       radial-gradient(circle at 84% 76%, rgba(255, 255, 255, 0.08), transparent 20%);
     pointer-events: none;
@@ -135,88 +129,85 @@ const navLinks = [
     --tilt-y: 0deg;
     position: relative;
     isolation: isolate;
-    overflow: hidden;
     max-width: 760px;
     margin: 0 auto;
-    padding: clamp(20px, 3.2vw, 32px);
-    border: 2px solid rgba(232, 199, 125, 0.96);
-    border-radius: 28px;
+    padding: 14px 28px 34px;
     color: #fff3d6;
     font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
     font-size: clamp(1.05rem, 2.1vw, 1.55rem);
     font-weight: 500;
-    line-height: 1.7;
+    line-height: 1.65;
     letter-spacing: 0.015em;
-    text-shadow: 0 2px 5px rgba(22, 10, 44, 0.25);
-    background: linear-gradient(135deg, rgba(15, 23, 75, 0.88), rgba(12, 19, 51, 0.74) 58%, rgba(17, 28, 66, 0.8));
-    box-shadow:
-      0 18px 48px rgba(4, 10, 34, 0.34),
-      inset 0 1px 0 rgba(255, 244, 211, 0.3),
-      inset 0 0 24px rgba(255, 213, 122, 0.09),
-      0 0 0 5px rgba(232, 199, 125, 0.12),
-      0 0 18px rgba(255, 221, 136, 0.24),
-      0 0 36px rgba(212, 166, 79, 0.18);
-    backdrop-filter: blur(14px);
-    transition: transform 350ms var(--motion-ease), border-color 350ms ease, box-shadow 350ms ease;
+    text-shadow: 0 2px 16px rgba(7, 10, 29, 0.72), 0 0 30px rgba(237, 199, 120, 0.18);
+    transition: transform 520ms var(--motion-ease), text-shadow 350ms ease;
     transform-style: preserve-3d;
     transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-    animation: bioGoldGlow 5s ease-in-out infinite, bioFloat 7s ease-in-out infinite;
   }
 
   .bio::before {
     position: absolute;
-    z-index: 0;
-    inset: 0;
-    padding: 1.5px;
-    border-radius: inherit;
-    background: conic-gradient(
-      from var(--bio-frame-angle),
-      rgba(190, 139, 55, 0.32),
-      rgba(255, 244, 211, 1),
-      rgba(212, 166, 79, 0.75),
-      rgba(255, 221, 136, 1),
-      rgba(233, 198, 120, 0.76),
-      rgba(190, 139, 55, 0.32)
-    );
-    content: "";
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: 112%;
+    height: 165%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(218, 174, 89, 0.17), rgba(51, 49, 80, 0.08) 42%, transparent 72%);
+    content: '';
     pointer-events: none;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    filter: drop-shadow(0 0 10px rgba(255, 231, 184, 0.84));
-    animation: bioFrameShimmer 5s linear infinite;
-    transition: filter 350ms ease;
+    transform: translate(-50%, -50%);
+    animation: bioAmbientGlow 7s ease-in-out infinite;
   }
 
   .bio::after {
     position: absolute;
-    z-index: 0;
-    top: -58%;
-    bottom: -58%;
-    left: -80%;
-    width: 38%;
-    background: linear-gradient(
-      100deg,
-      transparent,
-      rgba(255, 255, 255, 0.05) 18%,
-      rgba(255, 248, 220, 0.24) 42%,
-      rgba(255, 221, 136, 0.11) 54%,
-      transparent
-    );
-    content: "";
+    bottom: 8px;
+    left: 50%;
+    width: clamp(110px, 25%, 180px);
+    height: 1px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, rgba(247, 218, 158, 0.88), transparent);
+    content: '';
     pointer-events: none;
-    transform: skewX(-18deg);
-    animation: bioSurfaceShine 5s ease-in-out 1s infinite;
-    opacity: 0.92;
+    transform: translateX(-50%);
+    transform-origin: center;
+    animation: bioAccentPulse 5.5s ease-in-out infinite;
   }
 
   .bio span {
     position: relative;
-    z-index: 1;
     display: inline-block;
-    color: #fff3d6;
+    color: #fff2d5;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 18px rgba(5, 8, 24, 0.68);
     transform: translateZ(26px);
+    animation: bioTextFloat 6s ease-in-out infinite;
+    transition: color 350ms ease, text-shadow 350ms ease, transform 450ms var(--motion-ease);
+  }
+
+  .bio .bio-spark {
+    position: absolute;
+    z-index: 1;
+    width: 7px;
+    height: 7px;
+    border: 1px solid rgba(255, 226, 164, 0.88);
+    background: rgba(255, 231, 184, 0.22);
+    box-shadow: 0 0 12px rgba(255, 218, 139, 0.58);
+    pointer-events: none;
+    transform: rotate(45deg);
+  }
+
+  .bio .bio-spark-left {
+    top: 24%;
+    left: 3%;
+    animation: bioSparkFloat 4.8s ease-in-out infinite;
+  }
+
+  .bio .bio-spark-right {
+    right: 3%;
+    bottom: 30%;
+    width: 5px;
+    height: 5px;
+    animation: bioSparkFloat 5.6s ease-in-out -1.7s infinite reverse;
   }
 
   .hero-nav {
@@ -355,27 +346,24 @@ const navLinks = [
     100% { transform: translate3d(0, -12px, 0) scale(1.04); opacity: 1; }
   }
 
-  @keyframes bioFrameShimmer {
-    to { --bio-frame-angle: 360deg; }
+  @keyframes bioAmbientGlow {
+    0%, 100% { opacity: 0.52; scale: 0.94 0.9; }
+    50% { opacity: 0.9; scale: 1.04 1.06; }
   }
 
-  @keyframes bioSurfaceShine {
-    0%, 45% { left: -80%; }
-    75%, 100% { left: 145%; }
+  @keyframes bioAccentPulse {
+    0%, 100% { opacity: 0.48; scale: 0.84 1; }
+    50% { opacity: 1; scale: 1.08 1; }
   }
 
-  @keyframes bioGoldGlow {
-    0%, 100% {
-      box-shadow: 0 18px 48px rgba(4, 10, 34, 0.34), inset 0 1px 0 rgba(255, 244, 211, 0.24), inset 0 0 24px rgba(255, 213, 122, 0.06), 0 0 0 5px rgba(232, 199, 125, 0.12), 0 0 16px rgba(255, 221, 136, 0.25), 0 0 30px rgba(212, 166, 79, 0.18);
-    }
-    50% {
-      box-shadow: 0 20px 52px rgba(4, 10, 34, 0.38), inset 0 1px 0 rgba(255, 244, 211, 0.3), inset 0 0 26px rgba(255, 213, 122, 0.12), 0 0 0 5px rgba(232, 199, 125, 0.18), 0 0 22px rgba(255, 221, 136, 0.44), 0 0 42px rgba(212, 166, 79, 0.3);
-    }
+  @keyframes bioTextFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -7px; }
   }
 
-  @keyframes bioFloat {
-    0%, 100% { transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0); }
-    50% { transform: perspective(1200px) rotateX(calc(var(--tilt-x) + 0.8deg)) rotateY(calc(var(--tilt-y) - 0.8deg)) translateY(-4px); }
+  @keyframes bioSparkFloat {
+    0%, 100% { translate: 0 0; opacity: 0.45; }
+    50% { translate: 0 -12px; opacity: 1; }
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -385,22 +373,18 @@ const navLinks = [
     }
 
     .bio:hover {
-      transform: perspective(1200px) rotateX(1deg) rotateY(-1deg) translateY(-4px);
-      border-color: #fff0c4;
-      box-shadow:
-        0 26px 62px rgba(4, 10, 34, 0.4),
-        0 0 30px rgba(232, 199, 125, 0.26),
-        inset 0 1px 0 rgba(255, 248, 220, 0.28);
-      animation-duration: 2.8s;
+      text-shadow: 0 3px 22px rgba(7, 10, 29, 0.72), 0 0 42px rgba(237, 199, 120, 0.4);
     }
 
-    .bio:hover::before {
-      filter: drop-shadow(0 0 10px rgba(255, 231, 184, 0.92));
-      animation-duration: 4s;
+    .bio:hover > span:first-child {
+      color: #fff8e9;
+      text-shadow: 0 2px 22px rgba(255, 224, 153, 0.34), 0 4px 18px rgba(5, 8, 24, 0.64);
+      transform: translateZ(38px) scale(1.015);
     }
 
-    .bio:hover::after {
-      animation: bioSurfaceShine 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .bio:hover .bio-spark {
+      background: rgba(255, 238, 198, 0.68);
+      box-shadow: 0 0 18px rgba(255, 218, 139, 0.82);
     }
 
     .hero-nav-link:hover {
@@ -449,11 +433,9 @@ const navLinks = [
 
     .bio {
       width: 100%;
-      padding: clamp(18px, 3.5vw, 26px);
+      padding: 10px 18px 30px;
       font-size: clamp(0.95rem, 2.4vw, 1.1rem);
-      border-radius: 22px;
-      backdrop-filter: blur(8px);
-      animation-duration: 6s, 9s;
+      line-height: 1.6;
     }
 
     .hero-nav {
@@ -493,9 +475,8 @@ const navLinks = [
     }
 
     .bio {
-      padding: 18px;
-      font-size: 0.95rem;
-      line-height: 1.6;
+      padding: 8px 10px 28px;
+      font-size: clamp(0.95rem, 4vw, 1.05rem);
       transform: none;
     }
 
@@ -517,6 +498,14 @@ const navLinks = [
 
     .bio span {
       transform: none;
+    }
+
+    .bio-spark-left {
+      left: 0;
+    }
+
+    .bio-spark-right {
+      right: 0;
     }
   }
 
@@ -547,7 +536,9 @@ const navLinks = [
     .hero-nav-link::after,
     .bio,
     .bio::before,
-    .bio::after {
+    .bio::after,
+    .bio span,
+    .bio .bio-spark {
       animation: none;
       transition: none;
     }

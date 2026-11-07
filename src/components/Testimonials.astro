@@ -244,17 +244,14 @@ const extendedItems = [
     padding: 0 14px;
     box-sizing: border-box;
     transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-                opacity 0.6s ease,
-                filter 0.6s ease;
+                opacity 0.6s ease;
     transform: scale(0.8);
     opacity: 0.5;
-    filter: blur(1.5px);
   }
 
   .carousel-slide:global(.is-center) {
     transform: scale(1.08);
     opacity: 1;
-    filter: blur(0);
     z-index: 2;
   }
 
@@ -265,7 +262,6 @@ const extendedItems = [
     border: 1px solid var(--glass-border);
     box-shadow: 0 16px 42px var(--glass-shadow);
     overflow: hidden;
-    backdrop-filter: blur(18px);
     transition: box-shadow 0.6s ease, border-color 0.6s ease, background-color 0.4s ease;
   }
 
@@ -293,7 +289,6 @@ const extendedItems = [
     border-radius: 50%;
     border: 1px solid var(--border-color);
     background: var(--surface);
-    backdrop-filter: blur(8px);
     color: var(--heading-color);
     font-size: 20px;
     cursor: pointer;
