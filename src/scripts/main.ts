@@ -33,7 +33,7 @@ function initScrollReveal() {
         '.hero-brand, .hero .bio, .hero-nav',
         '.featured-section > .section-title, .featured-image-wrapper, .featured-details',
         '.likha-heading, .likha-card',
-        '#collections > .section-title, #collections > .select-wrap, #collections .product',
+        '#collections > .section-title, #collections > .select-wrap',
         '.shipping-shell > .section-title, .shipping-card',
         '.testimonials-section > .section-title, .testimonial-divider, #feedback-carousel, #feedback-dots',
         '#exclusive .exclusive-heading, #exclusive .exclusive-card',

@@ -11,33 +11,25 @@ import ProductCard from './ProductCard.astro';
 
 <style>
   .products {
-    width: 90%;
+    width: min(92%, 1320px);
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px;
-    padding-bottom: 80px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: clamp(14px, 1.8vw, 24px);
+    padding-bottom: clamp(56px, 7vw, 88px);
   }
 
   @media (max-width: 768px) {
     .products {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      width: 95%;
+      width: min(94%, 640px);
     }
   }
 
   @media (max-width: 560px) {
     .products {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      width: min(92%, 420px);
-    }
-  }
-
-  @media (max-width: 380px) {
-    .products {
-      grid-template-columns: minmax(0, 1fr);
-      width: min(100% - 32px, 360px);
+      gap: 10px;
     }
   }
 </style>
