@@ -364,9 +364,9 @@ export const products: Product[] = [
         orderUrl: ORDER_URL,
         variantSliderKey: "stagWhite",
         variants: [
-            { img: "/images/STAGWHITE.png", color: "White", desc: "" },
+            { img: "/images/STAGWHITESTAND.png", color: "White", desc: "" },
             { img: "/images/STAGWHITESIT.png", color: "White Sitting", desc: "" },
-            { img: "/images/STAGWHITESTAND.png", color: "White Standing", desc: "" },
+            { img: "/images/STAGWHITES.png", color: "White Standing", desc: "" },
         ],
     },
     {
@@ -379,9 +379,9 @@ export const products: Product[] = [
         orderUrl: ORDER_URL,
         variantSliderKey: "stagBlack",
         variants: [
-            { img: "/images/STAGBLACK.png", color: "Black", desc: "" },
+            { img: "/images/STABLACKSTAND.png", color: "Black", desc: "" },
             { img: "/images/STAGBLACKSIT.png", color: "Black Sitting", desc: "" },
-            { img: "/images/STABLACKSTAND.png", color: "Black Standing", desc: "" },
+            { img: "/images/STAGBLACK.png", color: "Black Standing", desc: "" },
         ],
     },
     {
@@ -394,9 +394,9 @@ export const products: Product[] = [
         orderUrl: ORDER_URL,
         variantSliderKey: "stagRed",
         variants: [
-            { img: "/images/STAGRED.png", color: "Morandi Red", desc: "Artistic muted wine red variation." },
+            { img: "/images/STAGREDSTAND.png", color: "Morandi Red", desc: "Artistic muted wine red variation." },
             { img: "/images/STAGREDSIT.png", color: "Morandi Red Sitting", desc: "" },
-            { img: "/images/STAGREDSTAND.png", color: "Morandi Red Standing", desc: "" },
+            { img: "/images/STAGRED.png", color: "Morandi Red Standing", desc: "" },
         ],
     },
     {
