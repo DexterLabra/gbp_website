@@ -51,6 +51,25 @@
       scheduleShow();
     }
 
+    const footer = document.querySelector('.site-footer');
+    const messengerWrapper = document.querySelector('.messenger-wrapper');
+
+    if (footer && messengerWrapper && 'IntersectionObserver' in window) {
+      const footerObserver = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          bubble.classList.remove('visible');
+          messengerWrapper.classList.add('footer-visible');
+          clearTimeout(showTimeout);
+          clearTimeout(hideTimeout);
+        } else {
+          messengerWrapper.classList.remove('footer-visible');
+          scheduleShow();
+        }
+      });
+
+      footerObserver.observe(footer);
+    }
+
     bubble.addEventListener('click', (e) => {
       e.preventDefault();
       dismissBubble();
@@ -71,6 +90,13 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 10px;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .messenger-wrapper.footer-visible {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .messenger-bubble {
