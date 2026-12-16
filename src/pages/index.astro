@@ -13,8 +13,7 @@ import ExclusiveItems from '../components/ExclusiveItems.astro';
 import Inquiry from '../components/Inquiry.astro';
 import Footer from '../components/Footer.astro';
 import Lightbox from '../components/Lightbox.astro';
-import ScrollToTop from '../components/ScrollToTop.astro';
-import MessengerButton from '../components/MessengerButton.astro';
+import QuickActions from '../components/QuickActions.astro';
 ---
 
 <Layout title="GBP Home Art & Decors">
@@ -36,8 +35,7 @@ import MessengerButton from '../components/MessengerButton.astro';
   <Inquiry />
   <Footer />
   <Lightbox />
-  <ScrollToTop />
-  <MessengerButton />
+  <QuickActions />
 </Layout>
 
 <script src="../scripts/main.ts"></script>
@@ -63,6 +61,12 @@ import MessengerButton from '../components/MessengerButton.astro';
   @media (max-width: 768px) {
     .section-title {
       font-size: 32px;
+    }
+  }
+
+  @media (max-width: 680px) {
+    :global(body) {
+      padding-bottom: 82px;
     }
   }
 </style>
