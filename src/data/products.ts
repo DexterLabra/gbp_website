@@ -34,7 +34,7 @@ export const exclusiveProducts: Product[] = [
         id: "man-dog-lover-statue",
         name: "Elegant Man Dog Lover Decor Statue",
         category: "figurines",
-        image: "/images/ManDogLoverStatue1.png, /images/ManDogLoverStatue2.png",
+        image: "/images/ManDogLoverStatue-Lifestyle.png",
         
         size: "7.0cm L x 6.70cm W x 28.20cm H",
         price: "₱1,995",

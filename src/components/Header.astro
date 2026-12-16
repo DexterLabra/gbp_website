@@ -28,6 +28,24 @@
     </div>
 
     <div class="header-actions">
+      <div class="language-switcher">
+        <button id="language-toggle" class="language-toggle" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="language-menu">
+          <svg class="language-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+          </svg>
+        </button>
+        <div id="language-menu" class="language-menu" role="radiogroup" aria-label="Choose a country" hidden>
+          <div class="language-menu-heading">
+            <span>Choose your country</span>
+            <button class="language-menu-close" type="button" aria-label="Close country menu">×</button>
+          </div>
+          <div id="language-options" class="language-options"></div>
+          <p class="translation-attribution">Translation powered by Google</p>
+        </div>
+      </div>
+      <p id="translation-status" class="translation-status" role="status" aria-live="polite" hidden></p>
+      <div id="google_translate_element" class="google-translate-widget" aria-hidden="true"></div>
       <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
         <span class="toggle-icon" aria-hidden="true">
           <span class="icon-sun">☀️</span>
@@ -39,12 +57,247 @@
   </header>
 </div>
 
+<script is:inline>
+  const translationStatus = document.getElementById("translation-status");
+  const showTranslationError = () => {
+    if (!translationStatus) return;
+    translationStatus.textContent = "Language service unavailable. Please try again later.";
+    translationStatus.hidden = false;
+  };
+
+  window.googleTranslateElementInit = () => {
+    const TranslateElement = window.google?.translate?.TranslateElement;
+    if (!TranslateElement) {
+      showTranslationError();
+      return;
+    }
+
+    new TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
+    window.dispatchEvent(new Event("google-translate-ready"));
+  };
+
+  const translationScript = document.createElement("script");
+  translationScript.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+  translationScript.async = true;
+  translationScript.onerror = showTranslationError;
+  document.head.append(translationScript);
+</script>
+
 <script>
   const themeToggle = document.getElementById("theme-toggle");
   const themeLabel = themeToggle?.querySelector(".toggle-label");
+  const languageToggle = document.getElementById("language-toggle") as HTMLButtonElement | null;
+  const languageSwitcher = document.querySelector(".language-switcher");
+  const languageMenu = document.getElementById("language-menu");
+  const languageOptions = document.getElementById("language-options");
+  const translationStatus = document.getElementById("translation-status");
+  const translationCountryKey = "gbp-translation-country";
+  const languageNames: Record<string, string> = {
+    ar: "Arabic",
+    de: "German",
+    en: "English",
+    fi: "Finnish",
+    fr: "French",
+    it: "Italian",
+    iw: "Hebrew",
+    ja: "Japanese",
+    ko: "Korean",
+    ms: "Malay",
+    mt: "Maltese",
+    nl: "Dutch",
+    pl: "Polish",
+    ro: "Romanian",
+    tl: "Filipino",
+    "zh-TW": "Traditional Chinese",
+  };
+  const countries = [
+    { name: "Australia", flag: "🇦🇺", code: "au", language: "en" },
+    { name: "Austria", flag: "🇦🇹", code: "at", language: "de" },
+    { name: "Bahrain", flag: "🇧🇭", code: "bh", language: "ar" },
+    { name: "Brunei", flag: "🇧🇳", code: "bn", language: "ms" },
+    { name: "Canada", flag: "🇨🇦", code: "ca", language: "fr" },
+    { name: "France", flag: "🇫🇷", code: "fr", language: "fr" },
+    { name: "Germany", flag: "🇩🇪", code: "de", language: "de" },
+    { name: "Guam", flag: "🇬🇺", code: "gu", language: "en" },
+    { name: "Hong Kong", flag: "🇭🇰", code: "hk", language: "zh-TW" },
+    { name: "Israel", flag: "🇮🇱", code: "il", language: "iw" },
+    { name: "Italy", flag: "🇮🇹", code: "it", language: "it" },
+    { name: "Japan", flag: "🇯🇵", code: "jp", language: "ja" },
+    { name: "Kuwait", flag: "🇰🇼", code: "kw", language: "ar" },
+    { name: "Romania", flag: "🇷🇴", code: "ro", language: "ro" },
+    { name: "Malaysia", flag: "🇲🇾", code: "my", language: "ms" },
+    { name: "Malta", flag: "🇲🇹", code: "mt", language: "mt" },
+    { name: "Netherlands", flag: "🇳🇱", code: "nl", language: "nl" },
+    { name: "Philippines", flag: "🇵🇭", code: "ph", language: "tl" },
+    { name: "Qatar", flag: "🇶🇦", code: "qa", language: "ar" },
+    { name: "Finland", flag: "🇫🇮", code: "fi", language: "fi" },
+    { name: "Saudi Arabia", flag: "🇸🇦", code: "sa", language: "ar" },
+    { name: "Singapore", flag: "🇸🇬", code: "sg", language: "en" },
+    { name: "South Korea", flag: "🇰🇷", code: "kr", language: "ko" },
+    { name: "New Zealand", flag: "🇳🇿", code: "nz", language: "en" },
+    { name: "Switzerland", flag: "🇨🇭", code: "ch", language: "de" },
+    { name: "Taiwan", flag: "🇹🇼", code: "tw", language: "zh-TW" },
+    { name: "United Arab Emirates", flag: "🇦🇪", code: "ae", language: "ar" },
+    { name: "United Kingdom", flag: "🇬🇧", code: "gb", language: "en" },
+    { name: "United States", flag: "🇺🇸", code: "us", language: "en" },
+    { name: "Poland", flag: "🇵🇱", code: "pl", language: "pl" },
+  ] as const;
+
   const storageKey = "gbp-theme";
   const root = document.documentElement;
   const body = document.body;
+
+  const closeLanguageMenu = (returnFocus = false) => {
+    if (!languageToggle || !languageMenu) return;
+    languageMenu.hidden = true;
+    languageToggle.setAttribute("aria-expanded", "false");
+    if (returnFocus) languageToggle.focus();
+  };
+
+  const showTranslationError = (message: string) => {
+    if (!translationStatus) return;
+    translationStatus.textContent = message;
+    translationStatus.hidden = false;
+  };
+
+  const applyCountryLanguage = (countryName: string, language: string) => {
+    const select = document.querySelector<HTMLSelectElement>("#google_translate_element .goog-te-combo");
+    if (!select) {
+      showTranslationError("Language service is still loading. Please try again.");
+      return false;
+    }
+
+    const targetLanguage = language;
+    if (![...select.options].some((option) => option.value === targetLanguage)) {
+      showTranslationError(`Translation for ${countryName} is not available right now.`);
+      return false;
+    }
+
+    select.value = targetLanguage;
+    select.dispatchEvent(new Event("change"));
+    localStorage.setItem(translationCountryKey, countryName);
+    if (translationStatus) translationStatus.hidden = true;
+    return true;
+  };
+
+  countries.forEach((country) => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "country-option";
+    option.setAttribute("role", "radio");
+    option.setAttribute("aria-checked", "false");
+    option.dataset.country = country.name;
+    option.dataset.language = country.language;
+    option.setAttribute("aria-label", `${country.name}, translate to ${languageNames[country.language]}`);
+
+    const flag = document.createElement("span");
+    flag.className = "country-flag";
+    flag.setAttribute("aria-hidden", "true");
+    flag.textContent = country.flag;
+
+    const flagImage = document.createElement("img");
+    flagImage.src = `https://flagcdn.com/w80/${country.code}.png`;
+    flagImage.alt = "";
+    flagImage.loading = "lazy";
+    flagImage.decoding = "async";
+    flagImage.onerror = () => flagImage.remove();
+    flag.append(flagImage);
+
+    const name = document.createElement("span");
+    name.className = "country-name";
+    name.textContent = country.name;
+
+    const check = document.createElement("span");
+    check.className = "country-check";
+    check.setAttribute("aria-hidden", "true");
+    check.textContent = "✓";
+
+    option.append(flag, name, check);
+    languageOptions?.append(option);
+  });
+
+  languageToggle?.addEventListener("click", () => {
+    const isOpen = languageToggle.getAttribute("aria-expanded") === "true";
+    languageToggle.setAttribute("aria-expanded", String(!isOpen));
+    if (languageMenu) languageMenu.hidden = isOpen;
+  });
+
+  languageOptions?.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement;
+    const option = target.closest<HTMLButtonElement>(".country-option");
+    if (!option) return;
+
+    const countryName = option.dataset.country;
+    const language = option.dataset.language;
+    if (!countryName || !language || !applyCountryLanguage(countryName, language)) return;
+
+    languageOptions.querySelectorAll<HTMLButtonElement>(".country-option").forEach((item) => {
+      const selected = item === option;
+      item.setAttribute("aria-checked", String(selected));
+      item.classList.toggle("selected", selected);
+    });
+    closeLanguageMenu(true);
+  });
+
+  languageMenu?.querySelector(".language-menu-close")?.addEventListener("click", () => closeLanguageMenu(true));
+
+  document.addEventListener("click", (event) => {
+    if (languageSwitcher && !languageSwitcher.contains(event.target as Node)) closeLanguageMenu();
+  });
+
+  languageToggle?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" && languageMenu?.hidden) {
+      event.preventDefault();
+      languageMenu.hidden = false;
+      languageToggle.setAttribute("aria-expanded", "true");
+      languageOptions?.querySelector<HTMLButtonElement>(".country-option")?.focus();
+    }
+  });
+
+  languageMenu?.addEventListener("keydown", (event) => {
+    const menuItems = [...languageMenu.querySelectorAll<HTMLButtonElement>(".country-option")];
+    const currentIndex = menuItems.indexOf(document.activeElement as HTMLButtonElement);
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeLanguageMenu(true);
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const direction = event.key === "ArrowDown" ? 1 : -1;
+      const nextIndex = (currentIndex + direction + menuItems.length) % menuItems.length;
+      menuItems[nextIndex]?.focus();
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      menuItems[event.key === "Home" ? 0 : menuItems.length - 1]?.focus();
+    }
+  });
+
+  const restoreTranslation = () => {
+    const savedCountry = localStorage.getItem(translationCountryKey);
+    const country = countries.find((item) => item.name === savedCountry);
+    if (!country) return;
+
+    const select = document.querySelector<HTMLSelectElement>("#google_translate_element .goog-te-combo");
+    if (!select || select.options.length < 2) return;
+    applyCountryLanguage(country.name, country.language);
+    const selectedOption = languageOptions?.querySelector<HTMLButtonElement>(`[data-country="${country.name}"]`);
+    selectedOption?.setAttribute("aria-checked", "true");
+    selectedOption?.classList.add("selected");
+  };
+
+  window.addEventListener("google-translate-ready", () => {
+    const widget = document.getElementById("google_translate_element");
+    if (!widget) return;
+
+    const observer = new MutationObserver(() => {
+      const select = widget.querySelector<HTMLSelectElement>(".goog-te-combo");
+      if (!select || select.options.length < 2) return;
+      observer.disconnect();
+      restoreTranslation();
+    });
+    observer.observe(widget, { childList: true, subtree: true });
+    window.setTimeout(() => observer.disconnect(), 15000);
+    restoreTranslation();
+  });
 
   const updateActiveNav = () => {
     const navItems = document.querySelectorAll<HTMLAnchorElement>("#hero-nav ul li a");
@@ -181,9 +434,237 @@
   }
 
   .header-actions {
+    position: relative;
+    z-index: 5;
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+
+  .language-switcher {
+    position: static;
+  }
+
+  .language-toggle {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 226, 164, 0.58);
+    border-radius: 50%;
+    color: #fff7e2;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(212, 166, 79, 0.11) 58%, rgba(255, 255, 255, 0.07));
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: border-color 240ms ease, background 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+  }
+
+  .language-toggle:hover,
+  .language-toggle:focus-visible,
+  .language-toggle[aria-expanded="true"] {
+    border-color: #ffe6aa;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(212, 166, 79, 0.18) 58%, rgba(255, 255, 255, 0.12));
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
+  }
+
+  .language-toggle:focus-visible,
+  .language-menu-close:focus-visible,
+  .language-options :global(.country-option:focus-visible) {
+    outline: 2px solid #e8c46e;
+    outline-offset: 3px;
+  }
+
+  .language-globe {
+    width: 20px;
+    height: 20px;
+    color: #f1d48f;
+  }
+
+  .language-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(760px, calc(100vw - 24px));
+    max-height: min(72vh, 620px);
+    overflow: auto;
+    padding: 20px;
+    border: 1px solid rgba(220, 184, 107, 0.65);
+    border-radius: 18px;
+    color: #17234c;
+    background: linear-gradient(145deg, #fffefa, #f8f5ed);
+    box-shadow: 0 20px 55px rgba(4, 10, 34, 0.28), inset 0 1px 0 #fff;
+    animation: languageMenuIn 180ms ease-out;
+  }
+
+  .language-menu[hidden] {
+    display: none;
+  }
+
+  @keyframes languageMenuIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .language-menu-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(23, 35, 76, 0.1);
+    color: #17234c;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .language-menu-close {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(23, 35, 76, 0.12);
+    border-radius: 50%;
+    color: #17234c;
+    background: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+  }
+
+  .language-menu-close:hover {
+    color: #fff;
+    background: #17234c;
+    transform: rotate(90deg);
+  }
+
+  .language-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .language-options :global(.country-option) {
+    display: flex;
+    min-width: 0;
+    min-height: 46px;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 9px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: #17234c;
+    background: transparent;
+    font: 500 12px/1.3 'Poppins', sans-serif;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 180ms ease, background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .language-options :global(.country-option:hover),
+  .language-options :global(.country-option.selected) {
+    border-color: rgba(209, 171, 90, 0.56);
+    background: linear-gradient(135deg, #fff, #f6edda);
+    box-shadow: 0 4px 12px rgba(17, 29, 122, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .language-options :global(.country-flag) {
+    position: relative;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(23, 35, 76, 0.14);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(23, 35, 76, 0.12);
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+    font-size: 25px;
+    line-height: 1;
+  }
+
+  .language-options :global(.country-flag img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .language-options :global(.country-name) {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .language-options :global(.country-check) {
+    flex: 0 0 auto;
+    color: #a77a22;
+    font-size: 14px;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  .language-options :global(.country-option.selected .country-check) {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .translation-attribution {
+    margin: 14px 0 0;
+    padding-top: 11px;
+    border-top: 1px solid rgba(23, 35, 76, 0.1);
+    color: #72798a;
+    font-size: 10px;
+    text-align: right;
+  }
+
+  .google-translate-widget {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+  }
+
+  :global(iframe.skiptranslate) {
+    display: none !important;
+  }
+
+  :global(#goog-gt-tt) {
+    display: none !important;
+  }
+
+  :global(body) {
+    top: 0 !important;
+  }
+
+  .translation-status {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    z-index: 6;
+    max-width: 240px;
+    color: #ffe3a2;
+    font-size: 10px;
+    line-height: 1.3;
+    text-align: right;
+    text-wrap: balance;
   }
 
   .header-notice {
@@ -247,6 +728,7 @@
   .theme-toggle {
     position: relative;
     overflow: hidden;
+    min-height: 38px;
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 999px;
     padding: 10px 14px;
@@ -406,8 +888,52 @@
       padding: 8px 10px;
     }
 
+    .header-actions {
+      gap: 6px;
+    }
+
+    .language-toggle {
+      width: 38px;
+      height: 38px;
+      min-height: 38px;
+    }
+
     .toggle-label {
       display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .language-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .language-menu {
+      width: min(720px, calc(100vw - 48px));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .language-menu {
+      right: -2px;
+      width: calc(100vw - 48px);
+      max-height: min(68vh, 560px);
+      padding: 15px;
+      border-radius: 15px;
+    }
+
+    .language-menu-heading {
+      font-size: 17px;
+    }
+
+    .language-options {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+
+    .language-options :global(.country-option) {
+      min-height: 43px;
+      padding: 5px 8px;
     }
   }
 

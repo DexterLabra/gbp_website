@@ -20,6 +20,7 @@ import { exclusiveProducts } from '../data/products';
               <img
                 loading="lazy"
                 decoding="async"
+                class={product.id === "man-dog-lover-statue" ? "statue-lifestyle-image" : undefined}
                 src={product.image}
                 alt={product.name}
                 role="button"
@@ -166,6 +167,11 @@ import { exclusiveProducts } from '../data/products';
 
   .exclusive-card-featured .exclusive-image-frame img {
     aspect-ratio: 1.22 / 1;
+  }
+
+  .exclusive-card-featured .exclusive-image-frame img.statue-lifestyle-image {
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
   }
 
   .exclusive-card-featured .exclusive-details {
